@@ -8,7 +8,7 @@ from __future__ import annotations
 import fcntl
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -132,7 +132,7 @@ class TaskStore:
                 for r in records:
                     if r.get("task_id") == task_id:
                         r["status"] = status.value
-                        r["updated_at"] = datetime.now(timezone.utc).isoformat()
+                        r["updated_at"] = datetime.now(UTC).isoformat()
                         if result is not None:
                             r["result"] = result
                         if error is not None:

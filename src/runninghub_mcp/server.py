@@ -239,16 +239,16 @@ async def run_task_and_wait(
     store.update_task_status(
         task_id,
         TaskStatus.RUNNING,
-        error="Polling timeout ({}s)".format(timeout),
+        error=f"Polling timeout ({timeout}s)",
     )
     return {
         "status": "timeout",
         "taskId": task_id,
         "message": (
-            "Timed out after {} seconds. "
+            f"Timed out after {timeout} seconds. "
             "Task may still be running. "
             "Use query_task_outputs to check."
-        ).format(timeout),
+        ),
     }
 
 
@@ -278,7 +278,9 @@ async def list_tasks(
 
 
 @mcp.tool(
-    description="Get detailed information of a specific task from local persistent storage.",
+    description=(
+        "Get detailed information of a specific task from local persistent storage."
+    ),
     tags={"storage", "task"},
 )
 async def get_task_detail(
@@ -287,7 +289,7 @@ async def get_task_detail(
     store = _get_store()
     record = store.get_task(task_id)
     if record is None:
-        return {"error": "Task {} not found".format(task_id)}
+        return {"error": f"Task {task_id} not found"}
     return record.model_dump()
 
 
@@ -304,7 +306,7 @@ async def sync_task_status(
     store = _get_store()
     existing = store.get_task(task_id)
     if existing is None:
-        return {"error": "Task {} not found in local storage".format(task_id)}
+        return {"error": f"Task {task_id} not found in local storage"}
 
     outputs = await api.query_task_outputs(task_id=task_id)
     code = outputs.get("code")

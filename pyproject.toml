@@ -22,3 +22,20 @@ packages = [{include = "runninghub_mcp", from = "src"}]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+# N815: NodeInfo fields use camelCase to match RunningHub API JSON format
+ignore = ["N815"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["runninghub_mcp"]
